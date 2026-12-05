@@ -12,17 +12,19 @@ Consider a cloud of particles that diffuse and exert a force on one another in �
 
 $$
 \begin{aligned}
- \partial_t u_t&=\sigma\Delta u_t-\nabla\!\cdot\!\bigl(u_t(K*u_t)\bigr),
- &u(0,\cdot)&=u_0,\\
- (K*u_t)(x)&=\int_{\mathbb R^d}K(x-y)u_t(y)\,dy .
+\partial_t u_t
+  &= \sigma\Delta u_t - \nabla\cdot\bigl(u_t(K\ast u_t)\bigr),
+& u(0,\cdot) &= u_0, \\
+(K\ast u_t)(x)
+  &= \int_{\mathbb{R}^d} K(x-y)u_t(y)dy .
 \end{aligned}
 $$
 
 Here K maps displacements to force vectors, Δ is the spatial Laplacian, ∇· is the divergence, and ∗ denotes spatial convolution. All spatial integrals use Lebesgue measure. The corresponding fully interacting particle model replaces the density average by an average over the other N − 1 particles. Writing Xᵢ for the position of particle i gives
 
 $$
-dX_i(t)=\frac{1}{N-1}\sum_{j\ne i}K\bigl(X_i(t)-X_j(t)\bigr)\,dt
-       +\sqrt{2\sigma}\,dW_i(t),\qquad X_i(0)=\xi_i .
+dX_i(t)=\frac{1}{N-1}\sum_{j\ne i}K\bigl(X_i(t)-X_j(t)\bigr)dt
+       +\sqrt{2\sigma}dW_i(t),\qquad X_i(0)=\xi_i .
 $$
 
 The labels range from 1 to N. The initial positions ξᵢ are independent with common density u₀. The Wᵢ are independent standard d-dimensional Brownian motions, independent of the initial positions.
@@ -32,8 +34,8 @@ The labels range from 1 to N. The initial positions ξᵢ are independent with c
 $$
 d\widetilde X_i(t)
  =\frac{1}{p-1}\sum_{j\in B_t(i)\setminus\{i\}}
-   K\bigl(\widetilde X_i(t)-\widetilde X_j(t)\bigr)\,dt
-   +\sqrt{2\sigma}\,dW_i(t),\qquad \widetilde X_i(0)=\xi_i .
+   K\bigl(\widetilde X_i(t)-\widetilde X_j(t)\bigr)dt
+   +\sqrt{2\sigma}dW_i(t),\qquad \widetilde X_i(0)=\xi_i .
 $$
 
 One evaluation of the drift for all particles uses N(p − 1) directed pair interactions, compared with N(N − 1) for the full system.
@@ -42,7 +44,7 @@ One evaluation of the drift for all particles uses N(p − 1) directed pair inte
 
 $$
 \eta=N^{-\beta},\qquad
-K^\eta(x)=\int_{\mathbb R^d}\chi(z)\,K(x-\eta z)\,dz .
+K^\eta(x)=\int_{\mathbb R^d}\chi(z)K(x-\eta z)dz .
 $$
 
 The resulting particle trajectories satisfy
@@ -50,8 +52,8 @@ The resulting particle trajectories satisfy
 $$
 d\widetilde X_i^\eta(t)
  =\frac{1}{p-1}\sum_{j\in B_t(i)\setminus\{i\}}
- K^\eta\bigl(\widetilde X_i^\eta(t)-\widetilde X_j^\eta(t)\bigr)\,dt
- +\sqrt{2\sigma}\,dW_i(t),\qquad \widetilde X_i^\eta(0)=\xi_i .
+ K^\eta\bigl(\widetilde X_i^\eta(t)-\widetilde X_j^\eta(t)\bigr)dt
+ +\sqrt{2\sigma}dW_i(t),\qquad \widetilde X_i^\eta(0)=\xi_i .
 $$
 
 ## 2. The smoothed continuum equation, its particles and the trajectory bound
@@ -70,9 +72,9 @@ For each label i, couple a mean-field particle to the RBM particle by using the 
 
 $$
 \begin{aligned}
- d\overline X_i^\eta(t)&=b_t^\eta\bigl(\overline X_i^\eta(t)\bigr)\,dt
-                   +\sqrt{2\sigma}\,dW_i(t),\qquad \overline X_i^\eta(0)=\xi_i,\\
- \text{Law}\bigl(\overline X_i^\eta(t)\bigr)(dx)&=u_t^\eta(x)\,dx .
+ d\overline X_i^\eta(t)&=b_t^\eta\bigl(\overline X_i^\eta(t)\bigr)dt
+                   +\sqrt{2\sigma}dW_i(t),\qquad \overline X_i^\eta(0)=\xi_i,\\
+ \text{Law}\bigl(\overline X_i^\eta(t)\bigr)(dx)&=u_t^\eta(x)dx .
 \end{aligned}
 $$
 
@@ -95,7 +97,7 @@ $$
 For every probability decay exponent γ > 0 there are a constant C > 0 and a particle count threshold N₀ such that every member of the sequence with N ≥ N₀ satisfies
 
 $$
-\mathbb P\!\left(
+\mathbb P\left(
   \sup_{0\le t\le T}\max_{1\le i\le N}
   \bigl|\widetilde X_i^\eta(t)-\overline X_i^\eta(t)\bigr|
   \ge N^{-\alpha}
@@ -107,8 +109,8 @@ The probability ℙ is over the initial positions, Brownian motions and batch dr
 **Kernel hypothesis (Coulomb-type forces).** We call a vector force K *Coulomb-type* if there is a constant A > 0 such that, for all nonzero x, y ∈ ℝᵈ,
 
 $$
- |K(x)|\,|x|^{d-1}\le A,\qquad
- |K(x)-K(y)|\,\min\{|x|,|y|\}^{d}\le A|x-y| .
+ |K(x)||x|^{d-1}\le A,\qquad
+ |K(x)-K(y)|\min\{|x|,|y|\}^{d}\le A|x-y| .
 $$
 
 Both inequalities are global. They allow a critical singularity of order d − 1 in the force at the origin and place no restriction on the value assigned to K(0). [Exact predicate in Lean](RBMProof/Radial.lean)
@@ -130,7 +132,7 @@ The Newtonian (Coulomb) force and the screened Newtonian (screened Coulomb) forc
 
 $$
 \begin{aligned}
- g_s(x)&=(4\pi s)^{-d/2}\exp\!\left(-\frac{|x|^2}{4s}\right),\\
+ g_s(x)&=(4\pi s)^{-d/2}\exp\left(-\frac{|x|^2}{4s}\right),\\
  K_m(x)&=\kappa\int_0^\infty e^{-ms}\nabla g_s(x)\,ds
  \quad(x\ne0),\qquad K_m(0)=0 .
 \end{aligned}
