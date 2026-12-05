@@ -4,7 +4,7 @@ type: software
 title: "Mean-Field Error Bounds for Random Batch Particle Systems with Mollified Coulomb-Type Forces"
 authors:
   - family-names: "Hu"
-    # given-names: "Jingyuan"
-    # orcid: "https://orcid.org/0009-0005-6844-9431"
+    given-names: "Jingyuan"
+    orcid: "https://orcid.org/0009-0005-6844-9431"
   - family-names: "Chen"
-    # given-names: "Li"
+    given-names: "Li"
