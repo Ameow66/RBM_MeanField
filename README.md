@@ -1,8 +1,8 @@
 # Mean-Field Error Bounds for Random Batch Particle Systems with Mollified Coulomb-Type Forces
 
-**Authors:** Jingyuan HU and Li CHEN
+**Authors:** Jingyuan HU, Yueying YANG, Zhiwen ZHANG and Li CHEN
 
-Copyright © 2026 Jingyuan HU and Li CHEN.
+Copyright © 2026 Jingyuan HU, Yueying YANG, Zhiwen ZHANG and Li CHEN.
 
 If you use this Lean formalization in your research, please cite the version you used. [Citation metadata](CITATION.cff)
 
