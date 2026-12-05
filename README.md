@@ -60,7 +60,7 @@ Smooth the continuum equation at the same length η used by the RBM particles. D
 
 $$
 \begin{aligned}
- \partial_t u_t^\eta&=\sigma\Delta u_t^\eta-\nabla\!\cdot(u_t^\eta b_t^\eta),
+ \partial_t u_t^\eta&=\sigma\Delta u_t^\eta-\nabla\cdot(u_t^\eta b_t^\eta),
  &u^\eta(0,\cdot)&=u_0,\\
  b_t^\eta&=K^\eta*u_t^\eta .
 \end{aligned}
@@ -72,7 +72,7 @@ $$
 \begin{aligned}
  d\overline X_i^\eta(t)&=b_t^\eta\bigl(\overline X_i^\eta(t)\bigr)\,dt
                    +\sqrt{2\sigma}\,dW_i(t),\qquad \overline X_i^\eta(0)=\xi_i,\\
- \operatorname{Law}\bigl(\overline X_i^\eta(t)\bigr)(dx)&=u_t^\eta(x)\,dx .
+ \text{Law}\bigl(\overline X_i^\eta(t)\bigr)(dx)&=u_t^\eta(x)\,dx .
 \end{aligned}
 $$
 
